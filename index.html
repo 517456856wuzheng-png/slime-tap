@@ -5,7 +5,7 @@
 <meta name="theme-color" content="#e5f3ff">
 <meta name="description" content="点开就能玩！两根手指交替敲，1 秒 8 次触发 3 倍伤害。来挑战黄金史莱姆王吧！">
 <meta property="og:title" content="敲敲史莱姆 · 你一秒能敲几下？">
-<meta property="og:description" content="十关挑战上线！选三张能力牌，进化史莱姆，击飞王冠。">
+<meta property="og:description" content="挑战十关，收集四种史莱姆搭档，解锁星辉王冠！">
 <meta property="og:image" content="https://517456856wuzheng-png.github.io/slime-tap/slime.png">
 <link rel="icon" href="slime.png"><link rel="apple-touch-icon" href="slime.png">
 <style>
@@ -325,13 +325,132 @@ nav button:active{transform:translateY(2px)}
  #again{width:45%;margin:0 12px}
 }
 
+/* Field guide and collectible companions */
+#albumButton{background:#ede4ff;color:#472f75;gap:5px}
+#bookIcon{width:24px}
+#total{font:900 14px var(--num)}
+#album{width:min(462px,94vw);max-height:94vh;max-height:94svh;padding:18px 20px 22px;overscroll-behavior:contain;background:#fffdf5;text-align:center}
+.bookHeader,#trophy,#resultBook,#resultBook span{display:flex;align-items:center}
+.bookHeader{gap:9px;text-align:left}
+#bookArt{width:35px}
+#bookTitle{font-size:23px;margin:0;letter-spacing:1px}
+#bookCount{font:900 17px var(--num);color:#6241a8;background:#ede2ff;padding:3px 9px;border-radius:9px}
+#shutBook{margin-left:auto;background:white;box-shadow:0 2px var(--ink);border:2px solid;border-radius:10px;width:35px;height:34px;font:900 25px/1 Arial}
+.bookIntro,#bookNote{font-size:14px;color:#506381;margin:10px 0 12px;line-height:1.45}
+#stamps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.stamp{position:relative;border:2px solid #617392;border-radius:13px;box-shadow:0 3px #a5b6cf;background:#fff;overflow:hidden;padding:0 0 8px}
+.vista{position:relative;overflow:hidden;background:#dbf2fa}
+.vista img{width:100%}
+.stamp:not(.owned) .vista img{filter:saturate(.46);opacity:.76}
+.vista span{position:absolute;right:6px;top:6px;width:23px;height:23px;border-radius:50%;display:grid;place-items:center;background:#fffefa;border:2px solid;line-height:1;font-weight:1000;font-size:14px}
+.owned .vista span{background:#8ff9b2}
+.stamp strong{font-size:17px;display:block;margin:6px 0 2px}
+.stamp small{display:block;font-size:13px;color:#415778;line-height:1.4}
+.stamp .personal{font-size:12px;color:#697a93;font-variant-numeric:tabular-nums}
+.owned .personal{color:#067567}
+.stamp b{display:block;font-size:13px;padding:5px 0;background:#e9f1ff;margin:6px 10px 0;border-radius:7px}
+.stamp[aria-pressed=true]{border-color:#6744c2;box-shadow:0 3px #6744c2;background:#f8f3ff}
+.stamp[aria-pressed=true] b{background:#7047c3;color:white}
+.owned[aria-pressed=true]{background:#ebfff5;border-color:#16755f;box-shadow:0 3px #16755f}
+.owned[aria-pressed=true] b{background:#97f2c6;color:#065143}
+#trophy{gap:13px;background:#fff2c7;border:2px solid #f4cb63;border-radius:12px;text-align:left;padding:10px 13px;margin-top:16px}
+#prism{width:57px}
+#trophy small{display:block;font-size:13px;color:#775521;margin-top:2px}
+#trophy.unlocked{border-color:#ecae24;background:repeating-linear-gradient(-45deg,#ffec91,#ffec91 12px,#fff1ac 12px,#fff1ac 24px)}
+#wear{margin-left:auto;background:white;border:2px solid;border-radius:9px;padding:7px 14px;font-size:14px;box-shadow:0 2px var(--ink)}
+#bookNote{font-size:13px;margin:10px 0;color:#56428e}
+#resultBook{width:100%;border-radius:12px;border:2px solid #ccb5f9;background:#f1ebff;color:#493577;justify-content:space-evenly;gap:5px;padding:6px 0;font-size:15px}
+#resultBook span{gap:4px}
+#resultBook img{width:34px}
+#resultBook b{font:900 25px Arial}
+.dimStamp{filter:grayscale(1);opacity:.36}
+#prize #nextTip{font-size:13px;line-height:1.45;margin:9px 0 6px}
+#prize:has(#resultBook) #winner{width:84px}
+#prize:has(#resultBook) .picks{margin:10px 0}
+.option .pin{background:#6646b5;color:white;padding:2px 6px;margin-left:5px;font-size:12px;border-radius:5px;vertical-align:2px}
+.option.suggested{border-color:#7350c6}
+.stamp:active,#wear:active,#shutBook:active,#resultBook:active{transform:translateY(2px)}
+@media(hover:hover){
+ .stamp:hover,#resultBook:hover,#shutBook:hover,#wear:hover{border-color:var(--ink)}
+}
+@media(min-width:861px) and (max-width:1080px){
+ nav button{font-size:14px;gap:4px;padding:0 8px}
+ .logo{font-size:30px}.tray{gap:7px}
+ #miniCrown{width:22px}#bookIcon{width:20px}.wallet{min-width:122px;font-size:20px}
+}
+@media(max-width:570px){
+ nav button{padding:0 3px;gap:4px;white-space:nowrap}
+ #bookIcon{width:20px}#total{font-size:12px}
+ #resultBook img{width:28px}#resultBook{font-size:14px}
+}
+@media(max-width:370px){
+ nav button{font-size:13px}#albumButton{gap:3px}#bookIcon{width:17px}
+ #resultBook img{width:24px}
+}
+@media(max-width:460px),(max-height:760px){
+ #album{width:min(398px,94vw);padding:13px 14px 17px}
+ #stamps{gap:10px}#bookArt{width:29px}
+ #bookTitle{font-size:20px}#bookCount{font-size:15px}
+ .bookIntro,#bookNote{font-size:12px;margin:8px 0}
+ .stamp strong{font-size:15px;margin-top:4px}
+ .stamp small,.stamp b,#trophy small{font-size:12px}
+ .stamp b{margin-top:4px}.stamp{padding-bottom:6px}
+ #trophy{padding:8px 9px;gap:10px;margin-top:12px}
+ #prism{width:44px}#wear{padding:6px 10px}
+ #prize:has(#resultBook) #winner{width:65px;margin-top:8px}
+ #backToGame{padding:8px}
+}
+@media(max-height:640px) and (orientation:portrait){
+ #album{padding:10px 11px 14px}
+ .vista img{max-height:52px;object-fit:cover}
+ .stamp b{padding:3px 0}
+ .stamp .personal{font-size:11px}
+ #trophy{padding:6px}
+}
+@media(max-height:500px) and (orientation:landscape){
+ #album{width:min(680px,95vw);padding:10px 14px 14px}
+ #stamps{grid-template-columns:repeat(4,minmax(0,1fr))}
+ #bookArt{width:24px}.bookHeader{gap:6px}
+ .bookIntro{margin:-26px 0 16px 145px}
+ #trophy{margin-top:9px;padding:5px 12px}
+ #trophy small{display:inline;margin-left:12px}
+ #bookNote{display:inline-block;width:60%;margin:6px 0}
+ #backToGame{width:38%;margin-top:6px;padding:6px}
+ #prize:has(#resultBook) #winner{width:41px}
+ #resultBook{width:56%;padding:2px 5px;margin:auto}
+ #resultBook img{width:23px}
+ #prize:has(#resultBook) .picks{margin:5px 0}
+}
+@media(max-height:500px) and (orientation:landscape) and (pointer:coarse){
+ nav{flex:0 0 auto}nav button{padding:0 5px}#total{display:none}
+ #bookIcon{width:16px}
+ .tray{gap:5px}
+}
+@media(max-height:500px) and (orientation:landscape) and (max-width:730px) and (pointer:coarse){
+ .logo{font-size:18px}#bookIcon,#miniCrown{display:none}
+ .wallet{min-width:70px;padding:0 6px;gap:3px;font-size:14px}
+ nav button{font-size:12px}
+}
+@media(max-height:580px) and (orientation:portrait){
+ #bookNote,.bookIntro{margin:5px 0}
+ #trophy{margin-top:9px}
+ #stamps{gap:7px}
+ #album{max-height:96svh}
+}
+@media(max-height:340px) and (orientation:landscape){
+ #album{max-height:96svh}
+ #stamps{gap:6px}
+ .stamp b{padding:3px 0}
+ .stamp{padding-bottom:4px}
+ #backToGame{padding:4px}
+}
 </style></head>
 <body>
 <canvas id="far" width="512" height="240"></canvas>
 <main>
 <header>
 <h1 class="logo"><canvas id="brand" width="60" height="56"></canvas><div>敲敲<span>史莱姆</span></div></h1>
-<nav aria-label="游戏模式"><button id="endless" aria-pressed="true">无限闯关</button><button id="quest" aria-pressed="false"><img alt="" id="miniCrown">十关挑战</button></nav>
+<nav aria-label="游戏模式"><button id="endless" aria-pressed="true">无限闯关</button><button id="quest" aria-pressed="false"><img alt="" id="miniCrown">十关挑战</button><button id="albumButton" aria-haspopup="dialog"><img alt="" id="bookIcon">图鉴 <span id="total">0/4</span></button></nav>
 <div class="tray">
 <div id="timer" class="wallet" title="本局用时" hidden><svg viewBox="0 0 24 24"><circle cx="12" cy="14" r="8"/><path d="M12 14l4-4M10 2h4m-2 0v3m6 2 2-2"/></svg><span id="clock">0:00.0</span></div>
 <div class="wallet" title="可用金币"><img data-icon="coin" alt="金币"><span id="coins">0</span></div>
@@ -387,6 +506,14 @@ nav button:active{transform:translateY(2px)}
 <span id="saved"><svg viewBox="0 0 24 24"><path d="M5 3h12l4 4v14H3V3Zm2 0v6h9V3M7 21v-8h10v8"/></svg><span id="savemsg">本地自动保存</span></span>
 </div>
 </main>
+<dialog id="album" aria-labelledby="bookTitle">
+<div class="bookHeader"><img alt="" id="bookArt"><h2 id="bookTitle">进化图鉴</h2><b id="bookCount"></b><button id="shutBook" aria-label="关闭图鉴" autofocus>×</button></div>
+<p class="bookIntro">用对应形态打通十关，即可收为搭档。</p>
+<div id="stamps"></div>
+<div id="trophy"><img alt="" id="prism"><div><strong>星辉王冠</strong><small id="prismHint"></small></div><button id="wear" hidden></button></div>
+<p id="bookNote" role="status"></p>
+<button id="backToGame" class="ok"></button>
+</dialog>
 <dialog id="reward" aria-labelledby="rewardTitle"><div id="prize"></div></dialog>
 <dialog id="help">
 <div id="manual"><h2>玩法与设置</h2>
@@ -823,6 +950,7 @@ function render(t){
  $('world').style.transform=reduce||dt>125||force<1.1?'':'scale(1.012) translate('+(kick*side*1.5)+'%,'+kick+'%)'
  fx.clearRect(0,0,960,600)
  if(active)drawQuest(t)
+ else drawFriend(t,-1)
  if(!reduce){
  for(let i=0;i<8;i++){
  let a=t/520+i*2.5,d=Math.max(0,Math.sin(a))*4
@@ -923,6 +1051,10 @@ function playTap(el,x,y){
 }
 document.addEventListener('keydown',ev=>{
  if($('help').open||ev.altKey||ev.metaKey||ev.ctrlKey)return
+ if($('album').open){
+  if(ev.key==='Escape'){ev.preventDefault();$('album').close()}
+  return
+ }
  if($('reward').open){rewardKey(ev);return}
  if(/^(Key[A-Z]|Digit\d|Numpad\d|Space)$/.test(ev.code)||(ev.code==='Enter'&&ev.target===$('arena'))){
   ev.preventDefault()
@@ -984,7 +1116,7 @@ function freshRun(){
  return {stage:1,hp:life[1],started:false,time:0,last:-10000,rate:0,best:0,hits:0,breaks:0,stars:0,
  cards:[],offer:null,rerolled:false,done:false,meters:Array(10).fill(0),until:{},pending:[],window:null,broken:false,attempt:false,burst:null}
 }
-function blocked(){return document.hidden||$('help').open||$('reward').open}
+function blocked(){return $('album').open||document.hidden||$('help').open||$('reward').open}
 function syncClock(){stamp=performance.now()}
 function gameTime(){
  const now=performance.now()
@@ -1050,6 +1182,7 @@ function startGame(){
  }catch{}
  const on=active||new URLSearchParams(location.search).get('mode')==='challenge'
  active=false
+ loadBook()
  switchMode(on,false)
 }
 function newRun(){
@@ -1163,8 +1296,10 @@ function afterDamage(n,dmg){
  if(stage===10){
   run.done=true;run.hp=0
   const key=evolve(run.cards)
+  run.firstStamp=!collected(key)
   run.record=!bests[key]||n<bests[key]
   bests[key]=Math.min(bests[key]||n,n)
+  onStamp(key)
   chime(true);results();saveRun();return
  }
  run.stage++;run.attempt=false;run.broken=false
@@ -1191,6 +1326,12 @@ function deck(){
  $('portrait').src=f<0?faces[4]:faces[f]
  set('formName',f>=0?forms[f][0]:k?'进化准备中':'本局能力')
  set('ability',f>=0?forms[f][1]:k===2?'再选一系，解锁彩虹或同系进化':'两张同系立即进化，三系混搭变彩虹')
+ if(f<0){
+  if(following())set('formName','目标 · '+forms[book.goal][0])
+  else if(friendIndex()<4)set('formName','搭档 · '+forms[book.friend][0])
+  if(following())set('ability',goalHint())
+  $('portrait').src=faces[following()?book.goal:friendIndex()]
+ }
  $('slots').innerHTML=thresholds.map((n,j)=>{
   const i=run.cards[j]
   return i==null?'<div class="slot vacant"><i>?</i><div>第 '+n+' 关后选牌<small>随机三选一</small></div></div>':
@@ -1213,6 +1354,7 @@ function choose(){
   let z=evolve([...run.cards,i])
   return '<button class="option type'+family(i)+'"><img src="'+art[i]+'" alt=""><span><strong>'+cards[i][0]+'</strong> <b>'+clans[family(i)]+'</b><small>'+cards[i][1]+'</small>'+(z>=0&&f<0?'<em>进化为'+forms[z][0]+' · '+forms[z][1]+'</em>':'')+'</span></button>'
  }).join('')+'</div><div class="actions"><button class="leave">返回闯关</button><button id="shuffle" '+(run.rerolled?'disabled':'')+'>'+(run.rerolled?'本局已换牌':'换一批（1 次）')+'</button></div>')
+ guideCards()
  modal.querySelectorAll('.option').forEach((b,j)=>b.onclick=()=>{
   if(performance.now()-menuAt<210)return
   const k=run.offer[j],before=evolve(run.cards)
@@ -1241,7 +1383,12 @@ function results(){
  const f=evolve(run.cards)
  const next=[0,1,2,3].find(i=>!bests[i])
  const tip=next===undefined?'四种进化都已通关，挑战自己的最快纪录！':next===3?'下次试试三系各一张，变成彩虹史莱姆！':'下次试试两张'+clans[next]+'牌，进化成'+forms[next][0]+'！'
- openReward('<div class="ribbon">'+(run.record?'刷新本路线纪录':'十关挑战')+'</div><img id="winner" src="'+faces[f]+'" alt=""><h2 id="rewardTitle">十关达成！</h2><strong>'+forms[f][0]+'　'+timeText(run.time)+'</strong><p>本路线最快 '+timeText(bests[f])+'</p><div class="picks">'+run.cards.map(i=>'<span><img src="'+art[i]+'" alt="">'+cards[i][0]+'</span>').join('')+'</div><p>最快 '+run.best+' 次/秒　击飞 '+run.breaks+' 顶王冠　追击 '+run.stars+' 星</p><p>'+tip+'</p><button class="ok" id="again">再来一局</button><button class="leave">返回无限闯关</button>')
+ openReward('<div class="ribbon">'+(run.firstStamp?'新搭档 · '+forms[f][0]:run.record?'刷新本路线纪录':'十关挑战')+'</div><img id="winner" src="'+faces[f]+'" alt=""><h2 id="rewardTitle">十关达成！</h2><strong>'+forms[f][0]+'　'+timeText(run.time)+'</strong><p>本路线最快 '+timeText(bests[f])+'</p><div class="picks">'+run.cards.map(i=>'<span><img src="'+art[i]+'" alt="">'+cards[i][0]+'</span>').join('')+'</div><p>最快 '+run.best+' 次/秒　击飞 '+run.breaks+' 顶王冠　追击 '+run.stars+' 星</p><button id="resultBook"></button><p id="nextTip">'+tip+'</p><button class="ok" id="again">再来一局</button><button class="leave">返回无限闯关</button>')
+ resultShelf()
+ $('again').focus({preventScroll:true})
+ if(run.firstStamp&&!s.reduce){
+  $('winner').animate([{transform:'translateY(8px) scale(.65)'},{transform:'translateY(-5px) scale(1.16) rotate(-7deg)',offset:.55},{transform:'none'}],500)
+ }
  $('again').onclick=()=>{if(performance.now()-menuAt>350)newRun()}
 }
 
@@ -1331,10 +1478,7 @@ function updateQuestHud(t){
 function drawQuest(t){
  const w=run.window,f=evolve(run.cards),still=s.reduce
  fx.save();fx.imageSmoothingEnabled=false
- if(f>=0||run.cards.some(i=>i>=6)){
-  const y=415+(still?0:Math.sin(t/180)*8)
-  fx.drawImage(portraits[f<0?4:f],80,y-56,99,92)
- }
+ drawFriend(t,f)
  if(w){
   const ready=w.ready>0
   const progress=still?1:ready?1-(t-w.ready)/900:(t-w.quiet)/500
@@ -1361,13 +1505,200 @@ function drawQuest(t){
     const x=480+d*Math.cos(a),y=349+.73*d*Math.sin(a)
     spark(x,y,(1-u)*(id>=9?14:10),['#ffa982','#97fffc','#ffe65f','#fe96ff'][id>=9?id-9:family(id)])
    }
-   if(id>=6&&id<=8)fx.drawImage(portraits[f<0?4:f],90+250*u,355-125*Math.sin(PI*u),90,84)
+   if(id>=6&&id<=8)fx.drawImage(portraits[f<0?friendIndex():f],90+250*u,355-125*Math.sin(PI*u),90,84)
   }
   fx.restore();return true
  })
  fx.restore()
 }
 
+// Records are the source of truth. Only cosmetic choices and the pinned route need a new save slot.
+const bookKey='sprout-album-1',book={goal:-1,friend:-1,wear:true},album=$('album')
+const ids=[0,1,2,3],collected=i=>ids.includes(i)&&Number.isFinite(bests[i])&&bests[i]>=0
+const totalStamps=()=>ids.filter(collected).length,friendIndex=()=>collected(book.friend)?book.friend:4
+const crowned=()=>book.wear&&friendIndex()<4&&totalStamps()===4
+const recipes=['两张连击牌','两张蓄力牌','两张伙伴牌','三系各一张']
+const tome=canvas(28,26),tiara=canvas(40,26)
+{
+ const {r,line}=brush(tome)
+ r(2,4,24,21,ink);r(4,5,20,18,'#ffdb72');r(5,20,19,2,'#fff5cb')
+ r(3,1,23,19,ink);r(5,3,19,15,'#9260e5');r(5,3,3,15,'#6547bb');r(8,3,2,15,'#d2acff')
+ r(11,3,12,2,'#d2acff');r(15,7,4,8,'#fff886');r(13,9,8,4,'#ffdc4e');r(16,9,2,2,'white')
+ r(17,19,5,7,ink);r(18,19,3,5,'#ff6278')
+}
+{
+ const {r,e,poly,line}=brush(tiara)
+ poly([[1,6],[12,13],[20,1],[28,13],[39,6],[34,25],[6,25]],ink)
+ poly([[5,11],[13,16],[20,6],[27,16],[35,11],[32,23],[8,23]],'#ff9a19')
+ poly([[5,10],[13,14],[20,5],[27,14],[35,10],[33,19],[7,19]],'#ffed67')
+ r(8,19,24,2,'#fffbbd');r(9,22,22,1,'#f8802e')
+ for(const [x,y,col] of [[4,7,'#ff71c6'],[20,4,'#93fff2'],[35,7,'#ab90ff']]){
+  e(x,y,3,3,ink);e(x,y,1,1,col)
+ }
+ for(let i=0;i<4;i++)r(10+6*i,17,2,2,['#ff366a','#2484f5','#16bf89','#9c43ed'][i])
+ poly([[20,8],[26,15],[20,22],[14,15]],ink)
+ poly([[20,11],[23,15],[20,19],[17,15]],'#37e6ff');r(19,13,2,2,'white')
+}
+$('bookIcon').src=$('bookArt').src=tome.toDataURL()
+$('prism').src=tiara.toDataURL()
+function saveBook(){
+ try{localStorage.setItem(bookKey,JSON.stringify(book))}
+ catch{set('savemsg','图鉴设置未保存')}
+}
+function loadBook(){
+ let prev
+ try{prev=JSON.parse(localStorage.getItem(bookKey))}catch{}
+ book.friend=collected(prev?.friend)||prev?.friend===-1?prev.friend:ids.find(collected)??-1
+ book.goal=ids.includes(prev?.goal)&&!collected(prev.goal)?prev.goal:-1
+ book.wear=prev?.wear!==false
+ refreshBookIcon()
+}
+function refreshBookIcon(){
+ const n=totalStamps()
+ set('total',n+'/4')
+ $('albumButton').setAttribute('aria-label','进化图鉴，已收集 '+n+' 种，共 4 种')
+ const ctx=$('brand').getContext('2d')
+ ctx.clearRect(0,0,60,56);ctx.imageSmoothingEnabled=false
+ if(crowned()){
+  ctx.drawImage(portraits[friendIndex()],3,10,54,46)
+  ctx.drawImage(tiara,10,0,40,26)
+ }else ctx.drawImage(portraits[friendIndex()],0,0)
+}
+function onStamp(i){
+ if(book.goal===i)book.goal=-1
+ if(run.firstStamp){
+  if(totalStamps()===1)book.friend=i
+  if(totalStamps()===4){book.wear=true;if(book.friend===-1)book.friend=i}
+ }
+ saveBook();refreshBookIcon()
+}
+function drawFriend(t,f){
+ const i=f>=0?f:friendIndex()
+ if(i===4&&!crowned()&&!(active&&run.cards.some(k=>k>=6)))return
+ const y=415+(s.reduce?0:Math.sin(t/180)*8)
+ fx.save();fx.imageSmoothingEnabled=false
+ fx.fillStyle='#183b4838';fx.beginPath();fx.ellipse(129,451,45,8,0,0,PI*2);fx.fill()
+ fx.drawImage(portraits[i],80,y-56,99,92)
+ if(crowned()){
+  fx.drawImage(tiara,95,y-88,70,45)
+  if(!s.reduce){
+   spark(85,y-61,4+2*Math.sin(t/176),'#fff081')
+   spark(173,y-82,4+2*Math.cos(t/174),'white')
+  }
+ }
+ fx.restore()
+}
+// A route can be pinned without throwing away a run that no longer fits it.
+function possible(goal,list){
+ if(!ids.includes(goal))return false
+ const a=list.map(family)
+ return goal===3?new Set(a).size===a.length:a.filter(x=>x===goal).length+3-list.length>=2
+}
+function following(){return !run.done&&possible(book.goal,run.cards)}
+function goalHint(){
+ const a=run.cards.map(family),g=book.goal
+ if(evolve(run.cards)===g)return '已进化，通关即可收集'
+ if(g===3)return !a.length?'三系各选一张，首张任选':'下一张选'+clans.filter((_,i)=>!a.includes(i)).join('或')
+ return '还需 '+(2-a.filter(x=>x===g).length)+' 张'+clans[g]+'牌'
+}
+function guideCards(){
+ if(!following()||evolve(run.cards)>=0)return
+ const g=book.goal
+ modal.querySelector('#rewardTitle + p').textContent='目标 · '+forms[g][0]+'　'+goalHint()
+ modal.querySelectorAll('.option').forEach((btn,j)=>{
+  const i=run.offer[j]
+  if(g===3?run.cards.length&&possible(3,[...run.cards,i]):family(i)===g){
+   btn.classList.add('suggested')
+   btn.querySelector('b').insertAdjacentHTML('afterend','<span class="pin">目标牌</span>')
+  }
+ })
+}
+// Pocket landscapes for the four stamps.
+const stampArt=ids.map(i=>{
+ const c=canvas(112,48),{r,g,e}=brush(c)
+ const [sky,mist,hills,land,grass]=[
+  ['#ffc3a1','#ffe7b6','#ffab8a','#dc7362','#ffe181'],
+  ['#89daff','#c4f7ff','#7cc6ef','#548acb','#c0fff4'],
+  ['#93e8db','#fff6b9','#71cca7','#339486','#baff71'],
+  ['#c5acff','#ffd1ed','#bb85ea','#8857cd','#ffbdda']
+ ][i]
+ r(0,0,112,48,sky);r(0,17,112,23,mist)
+ for(let k=0;k<4;k++){
+  const x=[10,34,81,103][k],y=[10,17,9,15][k]+(k+i)%3
+  r(x-8,y,15,3,'#fffceb');r(x-4,y-3,8,4,'#fffceb')
+ }
+ for(let j=0;j<8;j++){
+  let x=j*17-6,h=8+(i*3+j*13)%14
+  e(x,39,15,h,hills);e(x+4,43,13,h-6,land)
+ }
+ for(let j=0;j<112;j+=4){
+  let y=38+(i*3+j*7)%5
+  r(j,y,4,10,land);r(j,y,4,3,grass);r(j,y,2,1,'#fffccd')
+ }
+ for(let [x,y] of [[17,23],[31,10],[82,24],[95,16]]){
+  r(x-2,y,5,1,'white');r(x,y-2,1,5,'white')
+ }
+ e(56,41,21,3,ink+'55')
+ g.imageSmoothingEnabled=false;g.drawImage(portraits[i],34,3,44,41)
+ return c.toDataURL()
+})
+function resultShelf(){
+ const n=totalStamps(),btn=$('resultBook')
+ btn.innerHTML='<strong>进化图鉴 '+n+'/4</strong><span>'+ids.map(i=>'<img alt="'+forms[i][0]+(collected(i)?'已解锁':'未解锁')+'" class="'+(collected(i)?'litStamp':'dimStamp')+'" src="'+faces[i]+'">').join('')+'</span><b>›</b>'
+ if(!btn.dataset.tip)btn.dataset.tip=$('nextTip').textContent
+ set('nextTip',btn.dataset.tip)
+ btn.onclick=openAlbum
+ if(n===4)set('nextTip',run.firstStamp?'集齐四种搭档，星辉王冠已解锁！':'四种搭档已集齐，点击图鉴更换搭档或王冠。')
+ else if(book.goal>=0)set('nextTip','下局目标 · '+forms[book.goal][0]+'，选'+recipes[book.goal]+'。')
+ else if(run.firstStamp)set('nextTip','新搭档已加入图鉴，点上方图鉴选择下一个目标。')
+}
+function populateAlbum(){
+ const n=totalStamps()
+ set('bookCount',n+' / 4')
+ $('stamps').innerHTML=ids.map(i=>{
+  const got=collected(i),selected=got?book.friend===i:book.goal===i
+  return '<button class="stamp'+(got?' owned':'')+'" aria-pressed="'+selected+'" data-i="'+i+'"><div class="vista"><img alt="" src="'+stampArt[i]+'"><span>'+(got?'✓':'?')+'</span></div><strong>'+forms[i][0]+'</strong><small>'+recipes[i]+'</small><small class="personal">'+(got?'最快 '+timeText(bests[i]):'未通关')+'</small><b>'+(got?(selected?'陪伴中':'设为搭档'):(selected?'已追踪':'追踪目标'))+'</b></button>'
+ }).join('')
+ $('stamps').querySelectorAll('.stamp').forEach((el,i)=>el.onclick=()=>{
+  if(collected(i))book.friend=book.friend===i?-1:i
+  else book.goal=book.goal===i?-1:i
+  tone(470+80*i,810,.10,.055,'triangle')
+  updateBook();$('stamps').children[i].focus({preventScroll:true})
+ })
+ $('wear').hidden=n!==4
+ $('wear').setAttribute('aria-pressed',String(crowned()))
+ set('wear',crowned()?'摘下':'戴上')
+ $('trophy').classList.toggle('unlocked',n===4)
+ set('prismHint',n===4?(crowned()?'搭档已佩戴':'已解锁，随时可戴'):'再收集 '+(4-n)+' 种搭档解锁')
+ let note=n===4?'点击已选搭档可取消陪伴。':'选择想收集的形态，选牌时会标出推荐。'
+ if(book.goal>=0)note=(following()?'正在追踪':'下局追踪')+' · '+forms[book.goal][0]+(following()?'，'+goalHint():'，选'+recipes[book.goal])
+ set('bookNote',note)
+ set('backToGame',modal.open?'再来一局':active?(run.started?'继续挑战':'开始挑战'):'进入十关挑战')
+}
+function updateBook(){
+ saveBook();refreshBookIcon();populateAlbum()
+ if(active)deck()
+ if(modal.open&&run.done)resultShelf()
+}
+function openAlbum(){
+ gameTime()
+ populateAlbum()
+ album.showModal()
+ album.scrollTop=0
+}
+$('wear').onclick=()=>{
+ if(totalStamps()!==4)return
+ book.wear=!crowned();if(book.wear&&book.friend===-1)book.friend=ids.find(collected)
+ updateBook();chime(book.wear)
+}
+$('shutBook').onclick=()=>album.close()
+$('albumButton').onclick=openAlbum
+album.onclose=()=>{syncClock();autoAt=performance.now()+1000}
+$('backToGame').onclick=()=>{
+ album.close();syncClock()
+ if(!active)switchMode(true)
+ else if(run.done)newRun()
+}
 startGame();requestAnimationFrame(frame)
 
 </script></body></html>
