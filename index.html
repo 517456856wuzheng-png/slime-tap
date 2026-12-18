@@ -5,7 +5,7 @@
 <meta name="theme-color" content="#e5f3ff">
 <meta name="description" content="点开就能玩！两根手指交替敲，1 秒 8 次触发 3 倍伤害。来挑战黄金史莱姆王吧！">
 <meta property="og:title" content="敲敲史莱姆 · 你一秒能敲几下？">
-<meta property="og:description" content="挑战十关，收集四种史莱姆搭档，解锁星辉王冠！">
+<meta property="og:description" content="挑战冰晶王与星蚀王，邂逅随机奇遇，解锁隐藏进化！">
 <meta property="og:image" content="https://517456856wuzheng-png.github.io/slime-tap/slime.png">
 <link rel="icon" href="slime.png"><link rel="apple-touch-icon" href="slime.png">
 <style>
@@ -444,6 +444,67 @@ nav button:active{transform:translateY(2px)}
  .stamp{padding-bottom:4px}
  #backToGame{padding:4px}
 }
+#relic,.gift{display:flex;align-items:center;text-align:left;border:2px solid var(--rim);background:var(--tint);border-radius:12px}
+#relic{gap:7px;padding:7px 9px;min-height:43px;flex:none}
+.emptyGift{--rim:#d1c4f6;--tint:#f4efff;color:#574584}
+.rare{--rim:#68bce5;--tint:#e1f6ff;--label:#22518d}
+.legendary{--rim:#f3b43f;--tint:#fff1c0;--label:#954013}
+#relic img{width:30px}
+#relic strong{font-size:14px;white-space:nowrap}
+#relic small{font-size:12px;line-height:1.35}
+.gift b,#relic b{border-radius:5px;color:white;background:var(--label);font-size:12px;padding:2px 5px;white-space:nowrap}
+#deck{gap:11px;padding:14px}
+#deck .slot{padding:8px 10px}
+#deck .slot small{font-size:13px}
+#landscape{width:100%;border-radius:12px;border:2px solid var(--ink);margin:13px auto 8px}
+#gifts{display:grid;gap:12px;margin:12px 0 16px}
+.gift{gap:14px;box-shadow:0 3px var(--rim);padding:14px 12px;min-height:90px}
+.gift:active{transform:translateY(2px)}
+.gift img{width:55px}
+.gift small{display:block;line-height:1.45;color:#3d5274;margin-top:4px;font-size:14px}
+.gift strong{font-size:18px}
+.gift b{vertical-align:2px}
+.asideText{display:block;color:#5e6387;font-size:13px}
+#bossReport{font-size:13px;background:#eeeaff;color:#463975;border-radius:8px;margin:-5px 0 10px;padding:6px}
+.option.special{background:#ffefb6;border-color:#e09b2f}
+.option.special em{color:#8c410f}
+@media(hover:hover){.gift:hover{border-color:var(--ink)}}
+@media(max-width:1000px),(max-height:740px){
+ #deck{gap:8px;padding:9px}
+ #deck .slot{padding:6px}
+ #relic{padding:5px 7px;gap:5px}
+ #relic img{width:25px}
+ #relic strong{font-size:13px}
+}
+@media(max-width:570px){
+ #deck .slot{padding:6px 0 9px}
+ .gift{padding:9px;min-height:79px;gap:10px}
+ .gift img{width:44px}
+ .gift small{font-size:13px}
+ .gift strong{font-size:16px}
+ #relic{min-height:34px}
+ #relic img{width:23px}
+ #relic b{font-size:11px;padding:2px 4px}
+ #relic small{font-size:11px}
+ #bossReport{font-size:12px}
+}
+@media(max-height:500px) and (orientation:landscape){
+ #landscape{width:auto;height:64px;margin:6px auto}
+ #gifts{grid-template-columns:repeat(2,1fr);margin:6px 0 12px}
+ .gift{padding:7px;min-height:66px;gap:6px}
+ .gift strong{font-size:14px}.gift small{font-size:12px}
+ .gift img{width:34px}
+ .asideText{display:inline-block;margin-right:20px}
+ #bossReport{font-size:12px;padding:3px;margin:0 0 4px}
+}
+@media(max-height:500px) and (orientation:landscape) and (pointer:coarse){
+ #deck{padding:7px;gap:5px}
+ #relic{min-height:35px;padding:3px 5px}
+ #relic b{display:none}
+ #relic small{font-size:10px}
+ #relic img{width:21px}
+ #deck .slot{padding:4px 6px}
+}
 </style></head>
 <body>
 <canvas id="far" width="512" height="240"></canvas>
@@ -484,7 +545,7 @@ nav button:active{transform:translateY(2px)}
 <aside id="deck" class="panel" hidden>
 <div id="route" aria-label="挑战进度"></div>
 <div id="hero"><img id="portrait" alt=""><div><h2 id="formName"></h2><p id="ability"></p></div></div>
-<div id="slots"></div>
+<div id="slots"></div><div id="relic"></div>
 </aside>
 <aside class="panel shop" id="store"><h2><img data-icon="shop" alt="">升级商店</h2>
 <div class="items">
@@ -518,7 +579,8 @@ nav button:active{transform:translateY(2px)}
 <dialog id="help">
 <div id="manual"><h2>玩法与设置</h2>
 <p>点按史莱姆所在的画面，或用两根手指交替点下方按键。每根手指落下算一次，按住不连发。电脑上还可以敲字母、数字或空格键。</p>
-<div id="rules" hidden><p>击败第 2、5、7 关后各选一张牌。两张同系立即进化，三系各一张变成彩虹史莱姆。每局能免费换一批。电脑用方向键选牌、回车确认。</p>
+<div id="rules" hidden><p>第 3 关后随机遇见一场奇遇，选择一张额外能力牌。三张普通选牌同系可触发隐藏进化，通关后在图鉴留下星标。</p>
+<p>第 5 关开场 3 秒敲满 8 下击碎冰盾。第 10 关有三颗流星，每颗只判第一次敲击，等金色提示再敲。每次截星追加首领最大生命 6% 的伤害。错过奖励仍能正常通关。</p><p>击败第 2、5、7 关后各选一张牌。两张同系立即进化，三系各一张变成彩虹史莱姆。每局能免费换一批。电脑用方向键选牌、回车确认。</p>
 <p>第 4 关练习反弹。第 5、10 关首领半血时停敲半秒，星环亮起后 0.9 秒内再敲，追加首领最大生命 12% 的伤害。第 8、10 关追击时 3 秒敲满 6、12、18 下分别点亮一星，每星追加 4%。</p>
 <p>挑战与无限闯关分开保存。首击开始计时，选牌时暂停。每秒敲满 3、5、8 次，伤害升至 1.5、2、3 倍。第 3、7 关起基础伤害升至 2、4。</p></div>
 <p id="oldRules">最近 1 秒敲满 3 / 5 / 8 次，手动伤害升至 1.5 / 2 / 3 倍。暴击再翻倍，自动敲击独立结算。每 5 关挑战首领，打过第 10 关后可继续闯关。</p>
@@ -804,8 +866,8 @@ function redraw(){
 function spawn(){
  const n=active?run.stage:s.stage,j=(n-1)%5,king=n%5===0
  set('level','第 '+n+' 关');set('enemy',['草芽','水滴','蜜桃','星夜','黄金'][j]+'史莱姆'+(king?'王':''))
- slime($('mob'),j,active&&run.broken?2:king)
- $('scene').style.filter=active&&king?'hue-rotate(295deg) saturate(1.12)':''
+ if(active&&king)paintBoss();else slime($('mob'),j,king)
+ $('scene').style.filter=active&&king?(n===5?'hue-rotate(43deg) saturate(.80) brightness(1.06)':'hue-rotate(92deg) saturate(1.05) brightness(.78)'):''
  $('arena').classList.toggle('royal',active&&king)
  $('trail').style.transition='none';$('trail').style.transform='scaleX(1)';
  requestAnimationFrame(()=>requestAnimationFrame(()=>$('trail').style.transition=''))
@@ -873,7 +935,7 @@ function hit(auto=false){
  if(blocked())return
  const now=gameTime()
  if(active){
-  if(auto||run.done||run.offer)return
+  if(auto||run.done||run.offer||run.trip.pending)return
   run.started=true;advance(now)
   if(blocked())return
  }
@@ -884,7 +946,7 @@ function hit(auto=false){
  if(document.activeElement?.classList.contains('buy'))document.activeElement.blur()
  const prev=tier;
  presses.push(now);count(now)
- combo=guard||now-last<1000?oldCombo+1:1;last=now
+ combo=guard||active&&run.trip.boss||now-last<1000?oldCombo+1:1;last=now
  if(active)run.hits++;else s.hits++;
  $('prompt').style.opacity=0;$('streak').hidden=combo<2
  set('streak',combo+' 连击')
@@ -1003,7 +1065,7 @@ function frame(){
  if(!blocked()){
  if(active){advance(t);updateQuestHud(t)}
  if(!blocked()&&(!active||!run.window))count(t)
- if(t-last>=1000&&combo&&!(active&&run.window)){combo=0;$('streak').hidden=true;$('prompt').style.opacity=1;updateHint()}
+ if(t-last>=1000&&combo&&!(active&&(run.window||run.trip.boss))){combo=0;$('streak').hidden=true;$('prompt').style.opacity=1;updateHint()}
  if(!active&&s.lv[2]&&t>=autoAt){autoAt+=1000;if(t>=autoAt)autoAt=t+1000;hit(true)}
  render(t)
  }
@@ -1113,7 +1175,7 @@ const has=i=>run.cards.includes(i),power=()=>run.stage<3?1:run.stage<7?2:4
 const timeText=t=>U(t/60000)+':'+String(U(t/1000)%60).padStart(2,'0')+'.'+U(t%1000/100)
 let active=false,run=null,bests={},stamp=performance.now(),visuals=[],menuAt=0,focusIndex=0
 function freshRun(){
- return {stage:1,hp:life[1],started:false,time:0,last:-10000,rate:0,best:0,hits:0,breaks:0,stars:0,
+ return {trip:newTrip(),stage:1,hp:life[1],started:false,time:0,last:-10000,rate:0,best:0,hits:0,breaks:0,stars:0,
  cards:[],offer:null,rerolled:false,done:false,meters:Array(10).fill(0),until:{},pending:[],window:null,broken:false,attempt:false,burst:null}
 }
 function blocked(){return $('album').open||document.hidden||$('help').open||$('reward').open}
@@ -1121,7 +1183,7 @@ function syncClock(){stamp=performance.now()}
 function gameTime(){
  const now=performance.now()
  if(!active)return now
- if(!blocked()&&run.started&&!run.offer&&!run.done)run.time+=Math.max(0,now-stamp)
+ if(!blocked()&&run.started&&!run.offer&&!run.trip.pending&&!run.done)run.time+=Math.max(0,now-stamp)
  stamp=now;return run.time
 }
 function saveRun(){
@@ -1161,7 +1223,8 @@ function switchMode(on,remember=true){
   }
   if(run.window)run.window.tier=Math.max(tier,run.window.tier)
   deck();updateQuestHud(run.time)
-  if(run.offer)choose()
+  if(run.trip.pending)visit()
+  else if(run.offer)choose()
   else if(run.done)results()
   saveRun()
  }else if(remember){
@@ -1176,7 +1239,7 @@ function startGame(){
   const data=JSON.parse(localStorage.getItem(runKey))
   const r=data?.run
   if(r&&life[r.stage]&&r.hp>=0&&r.hp<=life[r.stage]&&Array.isArray(r.cards)&&r.cards.every(i=>cards[i])&&r.meters?.length===10&&Array.isArray(r.pending)&&(!r.offer||r.offer.length===3&&r.offer.every(i=>cards[i]))){
-   run=r;bests=data.bests||{}
+   run=r;bests=data.bests||{};restoreTrip()
    if(data.active&&location.protocol==='file:')active=true
   }
  }catch{}
@@ -1201,11 +1264,12 @@ function sparkShot(n,id,amount=1){
  visuals.push({n,id,amount})
 }
 function startWindow(n){
- run.attempt=true;run.window={start:n,quiet:n,tier,ready:0}
+ run.trip.boss=null;run.attempt=true;run.window={start:n,quiet:n,tier,ready:0}
  clearTimeout(msgTimer);set('toast','');tone(260,107,.26,.10,'triangle')
 }
 function startChase(n){run.burst={start:n,hits:0,stars:0}}
 function advance(n){
+ progressBoss(n)
  const w=run.window
  if(w){
   if(!w.ready&&w.quiet+500<=w.start+3000&&n>=w.quiet+500){
@@ -1225,7 +1289,7 @@ function advance(n){
    sparkShot(n,id)
    nums.push({x:720,y:345,t:n,v:55,text:'-'+dmg,size:40,color:'#ffef6c'})
    afterDamage(n,dmg);showRun()
-   if(run.done||run.offer)break
+   if(run.done||run.offer||run.trip.pending)break
   }
  }
 }
@@ -1246,7 +1310,7 @@ function strike(n,boost){
  if(w){
   if(w.ready){
    run.window=null;run.broken=run.stage!==4;percent+=12
-   if(run.broken){slime($('mob'),4,2);run.breaks++;sparkShot(n,13)}
+   if(run.broken){paintBoss();run.breaks++;sparkShot(n,13)}
    if(run.stage===10)startChase(n)
    chime()
   }else w.quiet=n
@@ -1278,13 +1342,14 @@ function strike(n,boost){
   if(run.meters[9]>=8&&gap>=500){proc(12,16);run.meters[9]=0}
   else run.meters[9]=Math.min(8,run.meters[9]+1)
  }
+ const bonus=adventureHit(n,gap)
  run.last=n;run.rate=tier
  if(percent===12){run.until.label=n+1050;message(run.broken?'王冠击飞！  −12%':'完美反弹！  −12%',1050)}
- else if(tag&&!w&&n>(run.until.label||0)){
+ else if(tag&&!w&&!run.trip.boss&&n>(run.until.label||0)){
   message(tag+'！',440);run.until.label=n+480
   tone(460+id*32,860,.12,.04,'triangle')
  }
- return basic+extra*p+Math.round(life[run.stage]*percent/100)
+ return bonus+basic+extra*p+Math.round(life[run.stage]*percent/100)
 }
 function afterDamage(n,dmg){
  if(run.hp>0){
@@ -1296,6 +1361,7 @@ function afterDamage(n,dmg){
  if(stage===10){
   run.done=true;run.hp=0
   const key=evolve(run.cards)
+  if(hiddenPath()>=0)saveMastery(key)
   run.firstStamp=!collected(key)
   run.record=!bests[key]||n<bests[key]
   bests[key]=Math.min(bests[key]||n,n)
@@ -1305,12 +1371,16 @@ function afterDamage(n,dmg){
  run.stage++;run.attempt=false;run.broken=false
  run.hp=life[run.stage]-over
  if(run.stage===8)run.chaseOnHit=true
+ run.trip.boss=null
+ if([5,10].includes(run.stage))beginBoss()
  levelTime=n;nums=[];spawn();deck()
  chime(stage===5)
- if(thresholds.includes(stage)){
+ if(stage===3){
+  run.trip.pending=true;visit()
+ }else if(thresholds.includes(stage)){
   run.offer=deal();choose()
- }else if(over)message('穿透  −'+over,700)
- else message(stage===3?'留意星环，试试停手':stage===9?'最后一战！':'过关！',680)
+ }else if(over&&!run.trip.boss)message('穿透  −'+over,700)
+ else if(!run.trip.boss)message('过关！',680)
  saveRun()
 }
 function deal(previous=[]){
@@ -1321,6 +1391,7 @@ function deal(previous=[]){
  })
 }
 function deck(){
+ relicPanel()
  const f=evolve(run.cards),k=run.cards.length
  $('route').innerHTML=life.slice(1).map((_,i)=>'<span class="'+(run.stage===i+1?'here':run.stage>i+1?'past':'')+'">'+((i+1)%5?i+1:'<img alt="'+(i+1)+'" src="'+crownURL+'">')+'</span>').join('')
  $('portrait').src=f<0?faces[4]:faces[f]
@@ -1331,6 +1402,10 @@ function deck(){
   else if(friendIndex()<4)set('formName','搭档 · '+forms[book.friend][0])
   if(following())set('ability',goalHint())
   $('portrait').src=faces[following()?book.goal:friendIndex()]
+ }
+ if(hiddenPath()>=0){
+  $('portrait').src=ascended[f].toDataURL()
+  set('formName','★ '+hiddenForms[f][0]);set('ability',hiddenForms[f][1])
  }
  $('slots').innerHTML=thresholds.map((n,j)=>{
   const i=run.cards[j]
@@ -1354,16 +1429,17 @@ function choose(){
   let z=evolve([...run.cards,i])
   return '<button class="option type'+family(i)+'"><img src="'+art[i]+'" alt=""><span><strong>'+cards[i][0]+'</strong> <b>'+clans[family(i)]+'</b><small>'+cards[i][1]+'</small>'+(z>=0&&f<0?'<em>进化为'+forms[z][0]+' · '+forms[z][1]+'</em>':'')+'</span></button>'
  }).join('')+'</div><div class="actions"><button class="leave">返回闯关</button><button id="shuffle" '+(run.rerolled?'disabled':'')+'>'+(run.rerolled?'本局已换牌':'换一批（1 次）')+'</button></div>')
- guideCards()
+ guideCards();previewEvolution()
  modal.querySelectorAll('.option').forEach((b,j)=>b.onclick=()=>{
   if(performance.now()-menuAt<210)return
   const k=run.offer[j],before=evolve(run.cards)
-  run.cards.push(k);run.offer=null
+  run.cards.push(k);ascend();run.offer=null
   if(k===7)run.drum=run.time+2000
   const f=evolve(run.cards)
   modal.close();syncClock();deck();saveRun()
   if(run.chaseOnHit){updateHint();$('streak').hidden=true;$('prompt').style.opacity=1}
-  if(f>=0&&before<0){chime(true);message('进化！'+forms[f][0],1500);sparkShot(run.time,f+9)}
+  if(hiddenPath()>=0){chime(true);message('隐藏进化！'+hiddenForms[f][0],1600);sparkShot(run.time,12)}
+  else if(f>=0&&before<0){chime(true);message('进化！'+forms[f][0],1500);sparkShot(run.time,f+9)}
   else{message('获得 '+cards[k][0],870);chime()}
  })
  $('shuffle').onclick=()=>{
@@ -1384,7 +1460,7 @@ function results(){
  const next=[0,1,2,3].find(i=>!bests[i])
  const tip=next===undefined?'四种进化都已通关，挑战自己的最快纪录！':next===3?'下次试试三系各一张，变成彩虹史莱姆！':'下次试试两张'+clans[next]+'牌，进化成'+forms[next][0]+'！'
  openReward('<div class="ribbon">'+(run.firstStamp?'新搭档 · '+forms[f][0]:run.record?'刷新本路线纪录':'十关挑战')+'</div><img id="winner" src="'+faces[f]+'" alt=""><h2 id="rewardTitle">十关达成！</h2><strong>'+forms[f][0]+'　'+timeText(run.time)+'</strong><p>本路线最快 '+timeText(bests[f])+'</p><div class="picks">'+run.cards.map(i=>'<span><img src="'+art[i]+'" alt="">'+cards[i][0]+'</span>').join('')+'</div><p>最快 '+run.best+' 次/秒　击飞 '+run.breaks+' 顶王冠　追击 '+run.stars+' 星</p><button id="resultBook"></button><p id="nextTip">'+tip+'</p><button class="ok" id="again">再来一局</button><button class="leave">返回无限闯关</button>')
- resultShelf()
+ resultShelf();adventureSummary(f)
  $('again').focus({preventScroll:true})
  if(run.firstStamp&&!s.reduce){
   $('winner').animate([{transform:'translateY(8px) scale(.65)'},{transform:'translateY(-5px) scale(1.16) rotate(-7deg)',offset:.55},{transform:'none'}],500)
@@ -1469,16 +1545,17 @@ function updateQuestHud(t){
  else if(b)set('signal','追击 '+('★★★'.slice(0,b.stars)+'☆☆☆'.slice(b.stars))+'  '+((3000-t+b.start)/1000).toFixed(1)+' 秒')
  const primed=(has(3)&&run.meters[3]>=3)||(f===3&&run.meters[9]>=8)
  const charged=has(4)&&gap>=800&&t>=(run.until[4]||0)||gap>=500&&(primed||f===1&&t>=(run.until[10]||0))
- let hint=charged?'蓄满！敲击':has(7)&&t>=run.drum&&(t-run.drum)%2000<800?'鼓点！敲击':primed?'停半秒蓄力':''
+ let hint=giftHint(t,gap)||(charged?'蓄满！敲击':has(7)&&t>=run.drum&&(t-run.drum)%2000<800?'鼓点！敲击':primed?'停半秒蓄力':'')
  $('charge').hidden=!!(w||b||run.chaseOnHit)||!hint
  if(hint)set('charge',hint)
+ if(run.trip.boss)bossHint(t)
  if(hint&&!run.chaseOnHit)$('prompt').style.opacity=0
  else if(!combo)$('prompt').style.opacity=1
 }
 function drawQuest(t){
  const w=run.window,f=evolve(run.cards),still=s.reduce
  fx.save();fx.imageSmoothingEnabled=false
- drawFriend(t,f)
+ drawFriend(t,f);drawBoss(t)
  if(w){
   const ready=w.ready>0
   const progress=still?1:ready?1-(t-w.ready)/900:(t-w.quiet)/500
@@ -1505,7 +1582,7 @@ function drawQuest(t){
     const x=480+d*Math.cos(a),y=349+.73*d*Math.sin(a)
     spark(x,y,(1-u)*(id>=9?14:10),['#ffa982','#97fffc','#ffe65f','#fe96ff'][id>=9?id-9:family(id)])
    }
-   if(id>=6&&id<=8)fx.drawImage(portraits[f<0?friendIndex():f],90+250*u,355-125*Math.sin(PI*u),90,84)
+   if(id>=6&&id<=8)fx.drawImage(hiddenPath()>=0?ascended[f]:portraits[f<0?friendIndex():f],90+250*u,355-125*Math.sin(PI*u),90,84)
   }
   fx.restore();return true
  })
@@ -1578,7 +1655,7 @@ function drawFriend(t,f){
  const y=415+(s.reduce?0:Math.sin(t/180)*8)
  fx.save();fx.imageSmoothingEnabled=false
  fx.fillStyle='#183b4838';fx.beginPath();fx.ellipse(129,451,45,8,0,0,PI*2);fx.fill()
- fx.drawImage(portraits[i],80,y-56,99,92)
+ fx.drawImage(active&&hiddenPath()>=0?ascended[i]:portraits[i],80,y-56,99,92)
  if(crowned()){
   fx.drawImage(tiara,95,y-88,70,45)
   if(!s.reduce){
@@ -1659,6 +1736,7 @@ function populateAlbum(){
   const got=collected(i),selected=got?book.friend===i:book.goal===i
   return '<button class="stamp'+(got?' owned':'')+'" aria-pressed="'+selected+'" data-i="'+i+'"><div class="vista"><img alt="" src="'+stampArt[i]+'"><span>'+(got?'✓':'?')+'</span></div><strong>'+forms[i][0]+'</strong><small>'+recipes[i]+'</small><small class="personal">'+(got?'最快 '+timeText(bests[i]):'未通关')+'</small><b>'+(got?(selected?'陪伴中':'设为搭档'):(selected?'已追踪':'追踪目标'))+'</b></button>'
  }).join('')
+ markMastery()
  $('stamps').querySelectorAll('.stamp').forEach((el,i)=>el.onclick=()=>{
   if(collected(i))book.friend=book.friend===i?-1:i
   else book.goal=book.goal===i?-1:i
@@ -1699,6 +1777,323 @@ $('backToGame').onclick=()=>{
  if(!active)switchMode(true)
  else if(run.done)newRun()
 }
+// The extra card is rolled once. It never occupies a slot in the three-card build.
+const stops=[
+ ['落星铁匠铺','火炉里跳出两簇火苗。带走哪一簇？'],
+ ['月光许愿池','两枚月石浮出水面。捞起哪一枚？'],
+ ['蜂巢游乐场','蜜蜂送来两个发条玩具。选一个吧！']
+]
+const treasures=[
+ ['余烬','每敲 10 下，追加 4 倍基础伤害。','每 10 击追加 4 倍'],
+ ['烈焰引擎','手速达到每秒 6 次时，累计 6 击追加 7 倍基础伤害。','每秒 6 次，累计 6 击爆发'],
+ ['初月','每关第一击追加 9 倍基础伤害。','每关首击追加 9 倍'],
+ ['满月重击','停手 0.6 秒，下一击追加 10 倍基础伤害。冷却 1.6 秒。','停 0.6 秒重击，冷却 1.6 秒'],
+ ['蜜糖弹','每敲 7 下，追加 3 倍基础伤害。','每 7 击追加 3 倍'],
+ ['发条蜂王','停手半秒后，在 0.8 秒内连敲 3 下，追加 11 倍基础伤害。','停半秒，再用 0.8 秒敲 3 下']
+]
+const hiddenForms=[
+ ['流星弹幕','保留弹珠风暴，每 10 击再追加 7 倍伤害。'],
+ ['雷霆弹簧','巨型弹簧每次触发时再追加 6 倍伤害。'],
+ ['蜂群乐团','保留伙伴合奏，每 5 击再追加 4 倍伤害。']
+]
+const hiddenPath=()=>run.trip.secret??-1
+const masteryKey='sprout-stars-v1'
+let mastery=[]
+try{
+ const m=JSON.parse(localStorage.getItem(masteryKey))
+ if(Array.isArray(m))mastery=[0,1,2].filter(i=>m.includes(i))
+}catch{}
+function saveMastery(i){
+ if(mastery.includes(i))return
+ mastery.push(i)
+ try{localStorage.setItem(masteryKey,JSON.stringify(mastery))}
+ catch{set('savemsg','隐藏进化未保存')}
+}
+function markMastery(){
+ for(const i of mastery){
+  const el=$('stamps').children[i]
+  if(!collected(i))continue
+  el.querySelector('strong').textContent='★ '+forms[i][0]
+  el.querySelector('small').textContent=hiddenForms[i][0]+' 已发现'
+  el.querySelector('.vista span').textContent='★'
+ }
+ document.querySelector('.bookIntro').textContent=totalStamps()?'同系三张通关可点亮隐藏星标 · '+mastery.length+'/3':'用对应形态打通十关，即可收为搭档。'
+}
+function newTrip(){
+ return {place:U(Math.random()*stops.length),pending:false,card:-1,counter:0,cd:0,secret:-1,starHits:0,ice:false,boss:null}
+}
+function restoreTrip(){
+ const a=run.trip
+ if(!a||!Number.isInteger(a.place)||!stops[a.place]||!(a.card===-1||treasures[a.card])){
+  run.trip=newTrip()
+  // Existing runs keep their stage and cards. Never insert a decision mid-battle.
+  if(run.stage>3)run.trip.legacy=true
+ }
+}
+function previewEvolution(){
+ if(run.cards.length!==2||family(run.cards[0])!==family(run.cards[1]))return
+ const f=family(run.cards[0]),node=modal.querySelectorAll('.option')[f]
+ node.classList.add('special')
+ node.querySelector('span').insertAdjacentHTML('beforeend','<em>★ 隐藏进化 · '+hiddenForms[f][0]+'<br>'+hiddenForms[f][1]+'</em>')
+}
+function ascend(){
+ const f=family(run.cards[0])
+ if(run.cards.length===3&&run.cards.every(i=>family(i)===f)){
+  run.trip.secret=f;run.trip.secretHits=0
+ }
+}
+function visit(){
+ const k=run.trip.place
+ openReward('<div class="ribbon">第 3 关通过 · 随机奇遇</div><h2 id="rewardTitle">'+stops[k][0]+'</h2><img alt="" id="landscape" src="'+views[k]+'"><p>'+stops[k][1]+'</p><div id="gifts">'+[k*2,k*2+1].map(i=>'<button class="gift '+grade(i)+'"><img alt="" src="'+runes[i]+'"><span><strong>'+treasures[i][0]+'</strong> <b>'+rarity(i)+'</b><small>'+treasures[i][1]+'</small></span></button>').join('')+'</div><small class="asideText">二选一 · 本局有效 · 不占进化卡位</small><button class="leave">返回无限闯关</button>')
+ modal.querySelectorAll('.gift').forEach((b,i)=>b.onclick=()=>{
+  if(performance.now()-menuAt<230||!run.trip.pending)return
+  const a=run.trip
+  a.pending=false;a.card=2*k+i
+  modal.close();syncClock();deck();saveRun();chime(i===1)
+  message('获得 '+treasures[a.card][0]+'！',850)
+ })
+}
+const grade=i=>i%2?'legendary':'rare',rarity=i=>i%2?'传说':'稀有'
+function relicPanel(){
+ const a=run.trip,i=a.card
+ $('relic').className=i<0?'emptyGift':grade(i)
+ $('relic').innerHTML=i<0?'<img alt="" src="'+chest+'"><strong>随机奇遇</strong><small>'+(a.legacy?'下局开启':'第 3 关后选额外能力')+'</small>':'<img alt="" src="'+runes[i]+'"><strong>'+treasures[i][0]+'</strong><b>'+rarity(i)+'</b><small>'+treasures[i][2]+'</small>'
+}
+function adventureSummary(f){
+ const a=run.trip
+ if(a.secret>=0){
+  $('winner').src=ascended[f].toDataURL()
+  $('prize').querySelector('strong').textContent='★ '+hiddenForms[f][0]+'　'+timeText(run.time)
+  $('prize').querySelector('.ribbon').textContent='隐藏进化通关'
+ }
+ if(a.legacy)return
+ const bonus=a.card>=0?treasures[a.card][0]+' · ':''
+ $('resultBook').insertAdjacentHTML('beforebegin','<div id="bossReport">'+bonus+(a.ice?'冰盾击破':'未破冰盾')+' · 截星 '+a.starHits+'/3</div>')
+}
+function beginBoss(){
+ run.trip.boss={start:run.time,count:0,locked:-1}
+ clearTimeout(msgTimer);$('toast').style.opacity=0
+ tone(190,70,.35,.10,'triangle')
+}
+function progressBoss(n){
+ const b=run.trip.boss
+ if(!b)return
+ const dt=n-b.start
+ if(run.stage===5&&dt>3000||run.stage===10&&dt>=4200){
+  run.trip.boss=null
+  message(run.stage===5?'冰盾消散，继续敲！':'截住 '+run.trip.starHits+' 颗星！',720)
+  run.until.label=n+760
+ }
+}
+function starPhase(n){
+ const t=n-run.trip.boss.start-600
+ return {wave:U(t/1200),lit:t>=0&&t%1200>=600,u:Math.max(0,t%1200/1200)}
+}
+function bossHit(n){
+ const a=run.trip,b=a.boss
+ if(!b)return 0
+ if(run.stage===5){
+  if(++b.count===8){
+   a.ice=true;a.boss=null
+   chime();sparkShot(n,10);message('击碎冰盾！ −8%',840);run.until.label=n+860
+   return Math.round(life[5]*.08)
+  }
+ }else{
+  const {wave,lit}=starPhase(n)
+  if(wave<0||wave===b.locked)return 0
+  b.locked=wave;b.success=lit
+  if(lit){
+   a.won??=[];a.won[wave]=true;a.starHits++;sparkShot(n,9);tone(825,1470,.22,.075,'triangle')
+   return Math.round(life[10]*.06)
+  }
+  tone(200,120,.09,.035)
+ }
+ return 0
+}
+function bossHint(t){
+ const b=run.trip.boss,el=$('signal')
+ el.hidden=false;$('charge').hidden=true
+ $('arena').classList.add('guide')
+ if(run.stage===5){
+  set('signal','快敲破冰！ '+b.count+'/8　'+Math.max(0,(3000-t+b.start)/1000).toFixed(1)+' 秒')
+ }else{
+  const {wave,lit}=starPhase(t),locked=b.locked===wave
+  el.classList.toggle('ready',lit&&!locked)
+  set('signal',wave<0?'停手！等星星变金':(wave+1)+'/3　'+(locked?b.success?'截星成功！−6%':'太早了，先停手':lit?'金星！现在敲一下':'停手，等金星'))
+ }
+}
+function giftHint(t,gap){
+ const a=run.trip
+ if(a.card===3&&gap>=600&&t>=a.cd)return '满月！重击'
+ if(a.card===5){
+  if(gap>=500)return '蜂王！连敲 3 下'
+  if(a.counter&&t<=a.cd)return '再敲 '+(3-a.counter)+' 下'
+ }
+ return ''
+}
+function adventureHit(n,gap){
+ const a=run.trip,i=a.card
+ const hp=bossHit(n)
+ let extra=0,flared=0
+ if(i===0||i===4||i===1&&speed>=6){
+  if(++a.counter>=[10,6,0,0,7][i]){a.counter=0;extra=i===0?4:i===1?7:3}
+ }
+ if(i===2&&a.opening!==run.stage){a.opening=run.stage;extra=9}
+ if(i===3&&gap>=600&&n>=a.cd){a.cd=n+1600;extra=10}
+ if(i===5){
+  if(gap>=500){a.counter=1;a.cd=n+800}
+  else if(a.counter&&n<=a.cd&&++a.counter===3){a.counter=0;extra=11}
+ }
+ if(a.secret===0&&run.meters[9]===0)flared=7
+ if(a.secret===1&&gap>=500&&run.until[10]===n+2000)flared=6
+ if(a.secret===2&&++a.secretHits%5===0)flared=4
+ if(extra||flared){
+  sparkShot(n,flared?12:9+U(i/2))
+  if(!hp&&!run.window&&!a.boss&&n>(run.until.label||0)){
+   message((flared?hiddenForms[a.secret][0]:treasures[i][0])+'！',480)
+   run.until.label=n+550
+  }
+ }
+ return hp+(extra+flared)*power()
+}
+function paintBoss(){
+ const ice=run.stage===5,c=$('mob')
+ set('enemy',ice?'冰晶史莱姆王':'星蚀史莱姆王')
+ slime(c,ice?1:3,2)
+ const {e,r,line,poly}=brush(c)
+ if(!run.broken){
+  for(let x of [13,30,47]){
+   const y=x===30?1:8,dx=x<30?5:x>30?-5:0
+   poly([[x,y],[x+7,14],[x+dx+4,25],[x+dx-5,25],[x-7,14]],ink)
+   poly([[x,y+4],[x+5,14],[x+dx+2,22],[x+dx-3,22],[x-5,14]],ice?'#7bfcff':'#fd79dc')
+   line(x,y+6,x-3,14,'#fff',2)
+  }
+  r(15,19,30,6,ink);r(17,21,26,2,ice?'#9affff':'#ffe264')
+  e(30,21,5,5,ink);e(30,21,3,3,ice?'#20b1ff':'#ffad20');r(28,19,2,2,'#fff')
+ }
+ for(let x of [18,39])line(x,ice?32:x===18?30:33,x+3,ice?32:x===18?33:30,ink,2)
+ if(!ice){e(29,30,4,3,'#fff58e');e(31,29,3,3,'#9368da')}
+}
+function drawBoss(t){
+ const a=run.trip,b=a.boss
+ if(!b)return
+ const ice=run.stage===5,phase=ice?null:starPhase(t)
+ fx.save()
+ if(ice){
+  for(let j=b.count;j<8;j++){
+   const angle=j*PI/4+(s.reduce?0:t*.0006),x=480+207*Math.cos(angle),y=345+147*Math.sin(angle)
+   fx.save();fx.translate(x,y)
+   fx.beginPath();fx.moveTo(0,-28);fx.lineTo(17,0);fx.lineTo(0,28);fx.lineTo(-17,0);fx.closePath()
+   fx.lineWidth=8;fx.strokeStyle=ink;fx.stroke();fx.fillStyle='#6defff';fx.fill()
+   fx.fillStyle='white';fx.fillRect(-6,-9,5,13);fx.restore()
+  }
+ }else{
+  for(let j=0;j<3;j++){
+   const now=j===phase.wave,live=now&&b.locked!==j
+   const gold=a.won?.[j]||live&&phase.lit
+   fx.save();fx.translate(220+52*j,194)
+   const scale=live?1.22:.79;fx.scale(scale,scale)
+   fx.beginPath()
+   for(let k=0;k<10;k++){
+    const d=k%2?13:26,theta=k*PI/5-PI/2
+    fx.lineTo(d*Math.cos(theta),d*Math.sin(theta))
+   }
+   fx.closePath();fx.strokeStyle=ink;fx.lineWidth=9;fx.stroke()
+   fx.fillStyle=gold?'#ffdf36':live?'#fff':'#988dbe';fx.fill();fx.restore()
+  }
+ }
+ fx.restore()
+}
+// Original pixel miniatures for the event banner, the extra card and secret forms.
+const chest=(()=>{
+ const c=canvas(32,32),{r}=brush(c)
+ r(3,6,26,23,ink);r(5,4,22,4,ink)
+ r(5,8,22,18,'#b0613d');r(7,6,18,6,'#fb9751')
+ for(let x of [7,22])r(x,6,3,20,'#ffe75c')
+ r(3,14,26,3,ink);r(12,13,8,9,ink);r(14,14,4,6,'#ffda45');r(15,16,2,2,ink)
+ return c.toDataURL()
+})()
+const runes=treasures.map((_,i)=>{
+ const c=canvas(36,36),{r,e,poly,line}=brush(c),hot=i%2
+ const color=hot?'#ffcc37':'#96efff'
+ e(18,18,16,16,ink);e(18,18,14,14,color);e(18,18,11,11,hot?'#a84527':'#344cb2')
+ if(i<2){
+  poly([[9,22],[12,13],[15,18],[21,6],[26,18],[25,24],[20,27],[13,26]],hot?'#ff9632':'#72e8ff')
+  poly([[14,23],[19,16],[22,23],[19,26]],'#fff8a4')
+ }else if(i<4){
+  e(18,18,8,8,'#fff6ae');if(!hot)e(21,15,7,7,'#344cb2')
+  else{r(13,18,3,3,'#ffc772');r(18,13,4,3,'#ffc772')}
+ }else{
+  e(13,15,5,5,'white');e(23,15,5,5,'white')
+  e(18,21,8,6,ink);e(18,21,6,4,'#ffde38')
+  r(15,17,2,8,ink);r(20,17,2,8,ink)
+ }
+ if(hot)for(const x of [4,29]){r(x,1,3,9,ink);r(x-3,4,9,3,ink);r(x+1,2,1,7,'white');r(x-2,5,7,1,'white')}
+ return c.toDataURL()
+})
+const ascended=[0,1,2].map(i=>{
+ const c=canvas(60,56),{g,r,e,line,poly}=brush(c)
+ g.drawImage(portraits[i],0,0)
+ for(let j=0;j<2;j++){
+  g.save();if(j){g.translate(60,0);g.scale(-1,1)}
+  if(i===0){
+   poly([[3,6],[19,19],[18,28],[7,23]],ink)
+   poly([[6,11],[17,20],[16,25],[9,21]],'#ffcd38')
+   line(7,13,13,19,'#ffffcc',2)
+  }else if(i===1){
+   poly([[7,5],[17,6],[12,13],[18,13],[4,27],[7,17],[2,17]],ink)
+   poly([[9,7],[13,7],[9,15],[13,15],[7,21],[10,15],[5,15]],'#ffed4c')
+  }else{
+   e(9,29,9,9,ink);e(9,29,7,7,'#a5f6ff');e(9,25,4,3,'white')
+   e(7,39,6,6,ink);e(7,39,4,4,'#82e9ff')
+  }
+  g.restore()
+ }
+ e(30,28,5,5,ink);e(30,28,3,3,'#ffbb33');r(29,25,2,7,'#fffcd5');r(27,27,6,2,'#fffcd5')
+ return c
+})
+const views=stops.map((_,i)=>{
+ const c=canvas(192,50),{g,r,e,line,poly}=brush(c)
+ const [sky,haze,back,front,lit]=[
+  ['#5a3369','#ed7b67','#a54b61','#392744','#ffd255'],
+  ['#232458','#7665cb','#52529e','#22366b','#68faff'],
+  ['#69c9d7','#f9ed9a','#6db975','#2c785c','#fff172']
+ ][i]
+ r(0,0,192,50,sky);r(0,19,192,31,haze)
+ for(let j=0;j<28;j++)r((j*37)%192,(j*13)%24,1+j%2,1,'#fff9bd')
+ e(133,16,11,11,'#fff8c9')
+ if(i===1)e(137,13,10,10,sky)
+ for(let j=0;j<11;j++){
+  const x=j*20,h=(j*43)%17
+  if(i===2)e(x,35,14,h+8,back)
+  else poly([[x-19,38],[x,12+h],[x+25,39]],back)
+ }
+ r(0,36,192,14,front)
+ for(let j=0;j<32;j++)r((j*47)%192,37+(j*7)%14,4+j%6,1,i===2?back:haze)
+ for(let j=0;j<2;j++){
+  g.save();if(j){g.translate(192,0);g.scale(-1,1)}
+  if(i===0){
+   r(3,19,35,19,front);r(8,6,8,16,front);r(9,4,6,2,lit)
+   poly([[19,20],[31,8],[42,20]],front)
+   r(23,26,10,10,'#ff6945');r(25,30,6,6,lit)
+   for(let k=0;k<3;k++)r(6+k*5,24,3,6,lit)
+  }else{
+   for(let k=0;k<4;k++){
+    const x=k*14,y=(k*37)%21
+    r(x,8+y,4,38-y,front)
+    if(i===1)poly([[x-10,36],[x+2,y],[x+14,36]],front)
+    else{e(x,5+y,13,13,front);e(x,1+y,11,9,'#43985f');r(x+2,3+y,4,4,lit)}
+   }
+  }
+  g.restore()
+ }
+ e(96,43,26,4,ink+'77')
+ for(let j=0;j<7;j++)line(96,40,51+j*15,5+(j*3)%9,'#fffaa06b',2)
+ g.imageSmoothingEnabled=false
+ g.drawImage(ascended[i],76,5,40,38)
+ for(let [x,y] of [[67,28],[119,12],[79,9],[124,34]]){r(x-3,y,7,1,lit);r(x,y-3,1,7,lit)}
+ return c.toDataURL()
+})
 startGame();requestAnimationFrame(frame)
 
 </script></body></html>
